@@ -1,0 +1,225 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@500;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.calc-wrap {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0b0b0b;
+  background-image:
+    radial-gradient(ellipse at 25% 60%, rgba(30, 80, 10, 0.15) 0%, transparent 55%),
+    radial-gradient(ellipse at 75% 20%, rgba(80, 40, 10, 0.12) 0%, transparent 50%);
+}
+
+/* ── Calculator body ─────────────────────────── */
+.calculator {
+  width: 320px;
+  background: linear-gradient(160deg, #2e2e2e 0%, #1c1c1c 100%);
+  border-radius: 24px;
+  padding: 22px 20px 26px;
+  position: relative;
+  box-shadow:
+    0 50px 100px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+}
+
+/* Screw holes */
+.calculator::before,
+.calculator::after {
+  content: '';
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #3c3c3c, #101010);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.9), 0 1px 0 rgba(255,255,255,0.08);
+}
+.calculator::before { top: 14px; left: 14px; }
+.calculator::after  { top: 14px; right: 14px; }
+
+/* ── Brand label ─────────────────────────────── */
+.brand {
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  color: #555;
+  text-align: center;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+}
+
+/* ── Display ─────────────────────────────────── */
+.display {
+  background: #091606;
+  border-radius: 12px;
+  padding: 14px 18px 12px;
+  margin-bottom: 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    inset 0 4px 16px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* Scanlines */
+.display::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.12) 3px,
+    rgba(0, 0, 0, 0.12) 4px
+  );
+  pointer-events: none;
+  border-radius: 12px;
+}
+
+/* Vignette */
+.display::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 60%, rgba(0,0,0,0.5) 100%);
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 12px;
+}
+
+.expression {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: #3d7a18;
+  text-align: right;
+  min-height: 18px;
+  letter-spacing: 1px;
+  position: relative;
+  z-index: 2;
+}
+
+.main-display {
+  font-family: 'Share Tech Mono', monospace;
+  color: #9ef040;
+  text-align: right;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  transition: font-size 0.1s ease;
+  text-shadow:
+    0 0 18px rgba(130, 220, 30, 0.7),
+    0 0 40px rgba(130, 220, 30, 0.25);
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Keypad ──────────────────────────────────── */
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+}
+
+/* ── Base button ─────────────────────────────── */
+.btn {
+  height: 62px;
+  border: none;
+  border-radius: 11px;
+  cursor: pointer;
+  font-family: 'Orbitron', monospace;
+  font-size: 15px;
+  font-weight: 500;
+  position: relative;
+  transition: transform 0.07s ease, box-shadow 0.07s ease, filter 0.07s ease;
+  outline: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-wide {
+  grid-column: span 2;
+}
+
+/* ── Number buttons ──────────────────────────── */
+.btn-number {
+  background: linear-gradient(160deg, #404040, #292929);
+  color: #ddd;
+  box-shadow:
+    0 6px 0 #0f0f0f,
+    0 8px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.13);
+}
+.btn-number:hover { filter: brightness(1.12); }
+
+/* ── Function buttons (AC ⌫ %) ───────────────── */
+.btn-function {
+  background: linear-gradient(160deg, #4c4c4c, #333);
+  color: #aaa;
+  font-size: 12px;
+  box-shadow:
+    0 6px 0 #0f0f0f,
+    0 8px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+.btn-function:hover { filter: brightness(1.15); color: #ccc; }
+
+/* ── Operator buttons ────────────────────────── */
+.btn-operator {
+  background: linear-gradient(160deg, #d4813a, #a85e1e);
+  color: #fff;
+  box-shadow:
+    0 6px 0 #6a360a,
+    0 8px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.btn-operator:hover { filter: brightness(1.1); }
+
+/* ── Equals button ───────────────────────────── */
+.btn-equals {
+  background: linear-gradient(160deg, #80cc3a, #58961a);
+  color: #fff;
+  box-shadow:
+    0 6px 0 #336010,
+    0 8px 10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28);
+}
+.btn-equals:hover { filter: brightness(1.1); }
+
+/* ── Press state ─────────────────────────────── */
+.btn:active,
+.btn.pressed {
+  transform: translateY(5px);
+}
+
+.btn-number:active,   .btn-number.pressed {
+  box-shadow: 0 1px 0 #0f0f0f, 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.btn-function:active, .btn-function.pressed {
+  box-shadow: 0 1px 0 #0f0f0f, 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.btn-operator:active, .btn-operator.pressed {
+  box-shadow: 0 1px 0 #6a360a, 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+}
+.btn-equals:active,   .btn-equals.pressed {
+  box-shadow: 0 1px 0 #336010, 0 2px 4px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.18);
+}
+
+/* ── Footer ──────────────────────────────────── */
+.calc-footer {
+  font-family: 'Orbitron', monospace;
+  font-size: 8px;
+  letter-spacing: 3px;
+  color: #333;
+  text-align: center;
+  margin-top: 16px;
+  text-transform: uppercase;
+}
